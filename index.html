@@ -1,303 +1,512 @@
-
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gold smith Raghu 916 (BIS) Hallmark Gold Jewellery Making | Thazhambur, Chennai</title>
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Google Fonts: Inter & Playfair Display for refined jewellery typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            gold: {
-              50: '#FCF9F0',
-              100: '#F6EED9',
-              200: '#EBDBB0',
-              300: '#DEC27E',
-              400: '#D0A64C',
-              500: '#B88B2E',
-              600: '#9A6F22',
-              700: '#7C551C',
-              800: '#65451B',
-              900: '#53391A',
-            },
-            cream: '#FAF7F2',
-            charcoal: '#1F1D1A',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-          }
-        }
-      }
+  <title>Gold smith Raghu 916 | BIS Hallmark Gold Jewellery — Thazhambur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f9f6f0;
+      --surface: #ffffff;
+      --ink: #17130d;
+      --muted: #5d5344;
+      --gold: #c69a3f;
+      --gold-dark: #9c7423;
+      --obsidian: #14100a;
+      --obsidian-2: #241d13;
+      --border: rgba(198, 154, 63, 0.25);
+      --shadow: 0 18px 45px rgba(20, 16, 10, 0.08);
     }
-  </script>
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(249, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .badge-916 {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--obsidian), var(--obsidian-2));
+      color: #f3d284;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+    .brand-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold-dark); }
+    .nav-cta {
+      background: var(--obsidian);
+      color: #f7e4b2 !important;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(198, 154, 63, 0.25), transparent 45%),
+        linear-gradient(160deg, #120e08 0%, #231b11 60%, #15110b 100%);
+      color: #fff;
+      padding: 72px 20px 84px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 820px; margin: auto; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 210, 132, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f3d284;
+      font-size: 0.85rem;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 span { color: #e5be67; }
+    .hero p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 30px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #dfb658, var(--gold-dark));
+      color: #151008;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Trust Strip */
+    .trust {
+      max-width: 1120px;
+      margin: -36px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .trust-card strong { display: block; font-size: 1rem; color: var(--obsidian); }
+    .trust-card span { font-size: 0.88rem; color: var(--muted); }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 72px 20px 0;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      line-height: 1.12;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--obsidian);
+      color: #f3d284;
+      border-color: var(--obsidian);
+    }
+
+    /* Collection Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-visual {
+      height: 170px;
+      background: linear-gradient(135deg, #231b11, #4a3719);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f3d284;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+    .card h3 { font-size: 1.2rem; }
+    .card p { font-size: 0.92rem; color: var(--muted); flex: 1; }
+    .card-link {
+      margin-top: 6px;
+      display: inline-block;
+      color: var(--obsidian);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .card-link:hover { color: var(--gold-dark); }
+
+    /* Note Banner */
+    .note {
+      margin-top: 28px;
+      background: #fff8e7;
+      border: 1px solid rgba(198, 154, 63, 0.45);
+      border-radius: 16px;
+      padding: 18px 22px;
+      color: var(--obsidian-2);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 76px;
+      background: var(--obsidian);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 46px 20px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    footer h4 {
+      color: #f3d284;
+      margin-bottom: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+    }
+    footer a { color: #e5be67; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
-<body class="bg-cream text-charcoal font-sans antialiased selection:bg-gold-200 selection:text-charcoal">
-
-  <!-- 1. Sticky Navigation Bar -->
-  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-gold-200/80 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Brand Name -->
-        <a href="#home" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-full bg-charcoal text-gold-300 flex items-center justify-center font-serif font-bold text-lg border border-gold-400/50 shadow-sm group-hover:bg-gold-600 group-hover:text-white transition-colors">
-            916
-          </div>
-          <div class="leading-tight">
-            <span class="block font-serif font-bold text-base sm:text-lg text-charcoal tracking-tight">Gold smith Raghu</span>
-            <span class="block text-[11px] sm:text-xs font-medium text-gold-700 uppercase tracking-wider">BIS Hallmark • Thazhambur</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
-          <a href="#home" class="hover:text-gold-600 transition-colors">Home</a>
-          <a href="#catalog" class="hover:text-gold-600 transition-colors">Catalog</a>
-          <a href="#custom-order" class="hover:text-gold-600 transition-colors">Custom Order</a>
-          <a href="#location" class="hover:text-gold-600 transition-colors">Location</a>
-        </nav>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-gold-100 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gold-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
-      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-gold-50 hover:text-gold-700">Home</a>
-      <a href="#catalog" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-gold-50 hover:text-gold-700">Catalog</a>
-      <a href="#custom-order" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-gold-50 hover:text-gold-700">Custom Order</a>
-      <a href="#location" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-charcoal hover:bg-gold-50 hover:text-gold-700">Location</a>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">
+        <div class="badge-916">916</div>
+        <div>
+          <div class="brand-title">Gold smith Raghu</div>
+          <div class="brand-sub">BIS Hallmark • Thazhambur</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#collection">Collection</a>
+        <a href="#craft">Craftsmanship</a>
+        <a class="nav-cta" href="https://wa.me/919949323323" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- 2. Home / Hero Section -->
-    <section id="home" class="relative overflow-hidden bg-charcoal text-cream py-16 sm:py-24 lg:py-28">
-      <!-- Subtle decorative background glow -->
-      <div class="absolute inset-0 pointer-events-none">
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/15 blur-3xl"></div>
-        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-gold-600/10 blur-3xl"></div>
+  <section class="hero" style="max-width:none; padding-left:20px; padding-right:20px;">
+    <div class="hero-inner">
+      <div class="pill">✓ 100% HUID-Verified BIS 916 Hallmark Gold</div>
+      <h1>Pure 916 Gold Jewellery — <span>Crafted with Trust.</span></h1>
+      <p>
+        Custom gold jewellery making in Thazhambur, Chennai. Handcrafted to your exact gram weight
+        with transparent making charges and HUID-verified purity.
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#collection">Explore Catalog</a>
+        <a class="btn btn-outline" href="https://wa.me/919949323323?text=Hi%20Raghu%2C%20I%20would%20like%20to%20inquire%20about%20916%20gold%20jewellery." target="_blank" rel="noopener">Inquire on WhatsApp</a>
       </div>
+    </div>
+  </section>
 
-      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-medium mb-6">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-          </svg>
-          100% HUID-Verified BIS 916 Hallmark Gold
+  <div class="trust">
+    <div class="trust-card">
+      <strong>HUID 916 Certified</strong>
+      <span>Hallmarked purity you can verify anytime.</span>
+    </div>
+    <div class="trust-card">
+      <strong>Made to Order</strong>
+      <span>Tailored to your preferred gram budget.</span>
+    </div>
+    <div class="trust-card">
+      <strong>Direct Goldsmith</strong>
+      <span>Clear wastage &amp; fair craftsmanship pricing.</span>
+    </div>
+  </div>
+
+  <section id="collection">
+    <div class="section-head">
+      <div class="eyebrow">Crafted to Order</div>
+      <h2>Jewellery Collection</h2>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Designs</button>
+      <button class="filter-btn" data-filter="bridal">Bridal</button>
+      <button class="filter-btn" data-filter="chains">Chains &amp; Thaali</button>
+      <button class="filter-btn" data-filter="bangles">Bangles</button>
+      <button class="filter-btn" data-filter="rings">Rings &amp; Earrings</button>
+    </div>
+
+    <div class="grid" id="catalogGrid">
+      <!-- Replace card-visual text with <img src="images/kasu-mala.jpg" alt="Kasu Mala"> after uploading images -->
+      <article class="card" data-cat="bridal">
+        <div class="card-visual">Kasu Mala &amp; Haram</div>
+        <div class="card-body">
+          <div class="card-tag">Bridal Jewellery</div>
+          <h3>Kasu Mala, Haram &amp; Necklace</h3>
+          <p>Temple motifs, Lakshmi necklaces, and bridal sets custom-crafted in 916 gold.</p>
+          <a class="card-link" href="https://wa.me/919949323323?text=Hi%20Raghu%2C%20please%20share%20Bridal%20Jewellery%20designs." target="_blank" rel="noopener">Request Design →</a>
         </div>
+      </article>
 
-        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-white mb-6">
-          Pure 916 BIS Hallmark Gold Jewellery — <span class="text-gold-300">Your Dream Designs, Crafted with Trust.</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-cream/80 max-w-2xl mx-auto leading-relaxed mb-10">
-          Custom gold jewellery making in Thazhambur, Chennai, blending traditional craftsmanship with HUID-verified purity and transparent billing.
-        </p>
-
-        <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#catalog" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal font-semibold text-sm sm:text-base shadow-lg shadow-gold-900/30 transition-all">
-            Explore Catalog
-          </a>
-          <a href="https://wa.me/919949323323?text=Hello%20Gold%20smith%20Raghu%2C%20I%20would%20like%20to%20inquire%20about%20916%20BIS%20hallmark%20gold%20jewellery." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-transparent border border-gold-300/60 hover:bg-gold-300/10 text-gold-200 font-semibold text-sm sm:text-base transition-all">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-            </svg>
-            Inquire on WhatsApp
-          </a>
+      <article class="card" data-cat="chains">
+        <div class="card-visual">Chains &amp; Thaali</div>
+        <div class="card-body">
+          <div class="card-tag">Daily &amp; Auspicious</div>
+          <h3>Rope Chains, Mugappu &amp; Mangalsutras</h3>
+          <p>Durable links, traditional Mugappu designs, and custom-weight Thaali chains.</p>
+          <a class="card-link" href="https://wa.me/919949323323?text=Hi%20Raghu%2C%20please%20share%20Chains%20and%20Thaali%20designs." target="_blank" rel="noopener">Request Design →</a>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- 3. Why Choose Us Section -->
-    <section class="py-16 sm:py-20 bg-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Our Promise</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2">Why Choose Us</h2>
+      <article class="card" data-cat="bangles">
+        <div class="card-visual">Nakshi Bangles</div>
+        <div class="card-body">
+          <div class="card-tag">Bangles &amp; Kadas</div>
+          <h3>Nakshi Bangles &amp; Daily Kadas</h3>
+          <p>Intricate carved bangles and sturdy kadas balanced for everyday comfort.</p>
+          <a class="card-link" href="https://wa.me/919949323323?text=Hi%20Raghu%2C%20please%20share%20Bangles%20designs." target="_blank" rel="noopener">Request Design →</a>
         </div>
+      </article>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <!-- Card 1 -->
-          <div class="bg-white rounded-2xl p-7 border border-gold-200/70 shadow-sm hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-              </svg>
-            </div>
-            <h3 class="font-serif text-xl font-semibold text-charcoal mb-3">100% BIS 916 Hallmark</h3>
-            <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
-              Every piece carries HUID identification for assured purity and complete peace of mind with transparent documentation.
-            </p>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="bg-white rounded-2xl p-7 border border-gold-200/70 shadow-sm hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-            </div>
-            <h3 class="font-serif text-xl font-semibold text-charcoal mb-3">Direct Goldsmith Craftsmanship</h3>
-            <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
-              Made directly at the workbench without middlemen, keeping making charges clear, fair, and completely transparent.
-            </p>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="bg-white rounded-2xl p-7 border border-gold-200/70 shadow-sm hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
-              </svg>
-            </div>
-            <h3 class="font-serif text-xl font-semibold text-charcoal mb-3">Made-to-Order Flexibility</h3>
-            <p class="text-sm sm:text-base text-charcoal/75 leading-relaxed">
-              Crafted to your preferred weight and budget from a reference photo, hand sketch, or old-gold exchange.
-            </p>
-          </div>
+      <article class="card" data-cat="rings">
+        <div class="card-visual">Jhumkas &amp; Rings</div>
+        <div class="card-body">
+          <div class="card-tag">Rings &amp; Earrings</div>
+          <h3>Jhumkas, Studs &amp; Signet Rings</h3>
+          <p>Classic earrings, lightweight studs, and men’s &amp; women’s 916 gold rings.</p>
+          <a class="card-link" href="https://wa.me/919949323323?text=Hi%20Raghu%2C%20please%20share%20Rings%20and%20Earrings%20designs." target="_blank" rel="noopener">Request Design →</a>
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
 
-    <!-- 4. Featured Categories Strip -->
-    <section class="bg-gold-100/70 border-y border-gold-200/80 py-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-          <span class="px-5 py-2.5 rounded-full bg-white border border-gold-300/70 text-charcoal font-serif font-medium text-sm sm:text-base shadow-sm">
-            Bridal Sets
-          </span>
-          <span class="px-5 py-2.5 rounded-full bg-white border border-gold-300/70 text-charcoal font-serif font-medium text-sm sm:text-base shadow-sm">
-            Chains &amp; Necklaces
-          </span>
-          <span class="px-5 py-2.5 rounded-full bg-white border border-gold-300/70 text-charcoal font-serif font-medium text-sm sm:text-base shadow-sm">
-            Bangles &amp; Kadas
-          </span>
-          <span class="px-5 py-2.5 rounded-full bg-white border border-gold-300/70 text-charcoal font-serif font-medium text-sm sm:text-base shadow-sm">
-            Rings &amp; Earrings
-          </span>
+    <div class="note">
+      <strong>Note:</strong> Daily gold rates fluctuate with market prices. Share a reference photo or
+      preferred gram weight on WhatsApp for an exact estimate.
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="section-head">
+      <div class="eyebrow">Why Customers Trust Us</div>
+      <h2>Simple, Transparent Custom Orders</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Step 01</div>
+          <h3>Share Your Reference</h3>
+          <p>Send a design screenshot, gram target, or occasion details over WhatsApp.</p>
         </div>
       </div>
-    </section>
-
-    <!-- 5. Catalog Section -->
-    <section id="catalog" class="py-16 sm:py-20 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Crafted to Order</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-3">Jewellery Collection</h2>
-          <p class="text-sm sm:text-base text-charcoal/75">
-            All designs shown here are crafted to order in your preferred weight (grams).
-          </p>
-        </div>
-
-        <!-- Responsive Clean Table -->
-        <div class="overflow-x-auto rounded-2xl border border-gold-200 shadow-sm">
-          <table class="w-full text-left border-collapse min-w-[640px]">
-            <thead>
-              <tr class="bg-charcoal text-gold-200 text-xs sm:text-sm uppercase tracking-wider">
-                <th class="py-4 px-6 font-semibold">Category</th>
-                <th class="py-4 px-6 font-semibold">Sample Designs</th>
-                <th class="py-4 px-6 font-semibold">Approx. Weight</th>
-                <th class="py-4 px-6 font-semibold text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gold-100 text-sm sm:text-base">
-              <tr class="hover:bg-gold-50/60 transition-colors">
-                <td class="py-5 px-6 font-serif font-semibold text-charcoal">Bridal Jewellery</td>
-                <td class="py-5 px-6 text-charcoal/80">Kasu Mala, Haram, Lakshmi Necklace, Maang Tikka</td>
-                <td class="py-5 px-6 font-medium text-charcoal whitespace-nowrap">24g – 120g+</td>
-                <td class="py-5 px-6 text-right">
-                  <a href="#custom-order" class="quote-btn inline-flex items-center px-4 py-2 rounded-lg bg-gold-100 hover:bg-gold-500 text-gold-800 hover:text-white font-medium text-sm transition-colors" data-type="Haram">
-                    Ask for Quote
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-gold-50/60 transition-colors">
-                <td class="py-5 px-6 font-serif font-semibold text-charcoal">Chains &amp; Thaali</td>
-                <td class="py-5 px-6 text-charcoal/80">Rope Chains, Mugappu Chains, Mangalsutras</td>
-                <td class="py-5 px-6 font-medium text-charcoal whitespace-nowrap">8g – 40g</td>
-                <td class="py-5 px-6 text-right">
-                  <a href="#custom-order" class="quote-btn inline-flex items-center px-4 py-2 rounded-lg bg-gold-100 hover:bg-gold-500 text-gold-800 hover:text-white font-medium text-sm transition-colors" data-type="Chain">
-                    Ask for Quote
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-gold-50/60 transition-colors">
-                <td class="py-5 px-6 font-serif font-semibold text-charcoal">Bangles</td>
-                <td class="py-5 px-6 text-charcoal/80">Nakshi Bangles, Daily-Wear Bangles, Kadas</td>
-                <td class="py-5 px-6 font-medium text-charcoal whitespace-nowrap">12g – 48g (pair)</td>
-                <td class="py-5 px-6 text-right">
-                  <a href="#custom-order" class="quote-btn inline-flex items-center px-4 py-2 rounded-lg bg-gold-100 hover:bg-gold-500 text-gold-800 hover:text-white font-medium text-sm transition-colors" data-type="Bangles">
-                    Ask for Quote
-                  </a>
-                </td>
-              </tr>
-              <tr class="hover:bg-gold-50/60 transition-colors">
-                <td class="py-5 px-6 font-serif font-semibold text-charcoal">Rings &amp; Earrings</td>
-                <td class="py-5 px-6 text-charcoal/80">Traditional Jhumkas, Studs, Men's &amp; Women's Rings</td>
-                <td class="py-5 px-6 font-medium text-charcoal whitespace-nowrap">2g – 16g</td>
-                <td class="py-5 px-6 text-right">
-                  <a href="#custom-order" class="quote-btn inline-flex items-center px-4 py-2 rounded-lg bg-gold-100 hover:bg-gold-500 text-gold-800 hover:text-white font-medium text-sm transition-colors" data-type="Ring">
-                    Ask for Quote
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Note Box -->
-        <div class="mt-8 rounded-2xl bg-gold-50 border border-gold-300/60 p-5 sm:p-6 flex items-start gap-4">
-          <div class="shrink-0 w-9 h-9 rounded-full bg-gold-200/80 text-gold-800 flex items-center justify-center mt-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </div>
-          <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
-            <strong class="font-semibold text-charcoal">Note:</strong> Gold rates fluctuate with daily market prices. Share a screenshot of any design on WhatsApp for an exact weight estimate and current pricing.
-          </p>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Step 02</div>
+          <h3>Confirm Weight &amp; Rate</h3>
+          <p>Get clear guidance on making charges, hallmarking, and delivery timeline.</p>
         </div>
       </div>
-    </section>
-
-    <!-- 6. Custom Order Section -->
-    <section id="custom-order" class="py-16 sm:py-20 bg-cream">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-semibold uppercase tracking-widest text-gold-600">Bespoke Service</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-3">Custom Gold Orders Crafted for You</h2>
-          <p class="text-sm sm:text-base text-charcoal/75">
-            Have a reference photo, a family heirloom idea, or old gold to remodel? Order in four clear steps:
-          </p>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-tag">Step 03</div>
+          <h3>Collect &amp; Verify</h3>
+          <p>Pick up your finished 916 HUID jewellery in Thazhambur, Chennai.</p>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- 4-Step Workflow Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-14">
-          <div class="bg-white rounded-2xl p-6 border border-gold-200/70 shadow-sm">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal text-gold-300 font-serif font-bold text-sm mb-4">1</span>
-            <h3 class="font-serif text-lg font-semibold text-charcoal mb-2">Share Your Reference</h3>
-            <p class="text-sm text-charcoal/75 leading-relaxed">Send a photo, sketch, or target weight via WhatsApp or the form below.</p>
-          </div>
-          <div class="bg-white rounded-2xl p-6 border border-gold-200/70 shadow-sm">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal text-gold-300 font-serif font-bold text-sm mb-4">2</span>
-            <h3 class="font-serif text-lg font-semibold text-charcoal mb-2">Estimate &amp; Timeline</h3>
-            <p class="text-sm text-charcoal/75 leading-relaxed">Receive a clear breakdown of grams, making charges, and turnaround time (7–15 days).</p>
-          </div>
-          <div class="bg-white rounded-2xl p-6 border border-gold-200/70 shadow-sm">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-charcoal text-gold-300 font-serif font-bold text-sm mb-4">3</span>
-            <h3 class="font-serif text-lg 
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Gold smith Raghu 916</h4>
+        <p>BIS Hallmark Gold Jewellery Making in Thazhambur, Chennai.</p>
+      </div>
+      <div>
+        <h4>Visit &amp; Directions</h4>
+        <p>Thazhambur, Chennai, Tamil Nadu</p>
+        <p><a href="https://maps.app.goo.gl/nRXnBUfEoP6dNevm8" target="_blank" rel="noopener">Open Google Maps Directions →</a></p>
+      </div>
+      <div>
+        <h4>Direct Contact</h4>
+        <p><a href="tel:+919949323323">+91 99493 23323</a></p>
+        <p><a href="https://wa.me/919949323323" target="_blank" rel="noopener">Chat on WhatsApp →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#catalogGrid .card");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = (filter === "all" || card.dataset.cat === filter) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
