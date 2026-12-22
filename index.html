@@ -409,8 +409,44 @@
       </article>
 
       <article class="card" data-cat="chains">
-        <div class="card-visual">Chains &amp; Thaali</div>
-        <div class="card-body">
+          <script>
+    const chainImages = [
+      "IMG-20250227-WA0006.jpg",
+      "IMG-20250622-WA0009.jpg",
+      "IMG-20250622-WA0010.jpg",
+      "IMG-20250622-WA0011.jpg",
+      "IMG-20250622-WA0012.jpg",
+      "IMG-20250622-WA0013.jpg",
+      "IMG-20260319-WA0059.jpg",
+      "IMG-20260408-WA0014.jpg",
+      "IMG-20260408-WA0015.jpg",
+      "IMG-20260408-WA0016.jpg",
+      "IMG-20260513-WA0005.jpg",
+      "IMG-20260731-WA0010.jpg",
+      "IMG-20260731-WA0011.jpg",
+      "IMG-20260731-WA0012.jpg",
+      "IMG-20260731-WA0014.jpg",
+      "IMG-20260922-WA0019.jpg",
+      "IMG-20261222-WA0019.jpg"
+    ];
+    let chainIndex = 0;
+    function renderChain() {
+      const img = document.getElementById("chainsSliderImg");
+      const counter = document.getElementById("chainsCounter");
+      if (!img || !counter) return;
+      img.src = chainImages[chainIndex];
+      counter.textContent = `${chainIndex + 1} / ${chainImages.length}`;
+    }
+    function nextChain() {
+      chainIndex = (chainIndex + 1) % chainImages.length;
+      renderChain();
+    }
+    function prevChain() {
+      chainIndex = (chainIndex - 1 + chainImages.length) % chainImages.length;
+      renderChain();
+    }
+  </script>
+
           <div class="card-tag">Daily &amp; Auspicious</div>
           <h3>Rope Chains, Mugappu &amp; Mangalsutras</h3>
           <p>Durable links, traditional Mugappu designs, and custom-weight Thaali chains.</p>
