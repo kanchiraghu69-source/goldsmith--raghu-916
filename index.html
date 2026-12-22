@@ -489,13 +489,11 @@
     <div class="grid" id="catalogGrid">
       <article class="card" data-cat="bridal">
         <div class="card-visual">
-  <img id="bridalSliderImg" src="IMG-20261222-WA0034.jpg" alt="Kasu Haram" onclick="openLightbox('bridal')">
-          
-  <button type="button" class="slider-btn prev" onclick="event.stopPropagation(); prevSlide('bridal');">‹</button>
-  <button type="button" class="slider-btn next" onclick="event.stopPropagation(); nextSlide('bridal');">›</button>
-  <span id="bridalCounter" class="slider-counter">1 / 25</span>
+          <img id="bridalSliderImg" src="IMG-20261222-WA0034.jpg" alt="Kasu Haram" onclick="openLightbox('bridal')">
+          <button type="button" class="slider-btn prev" onclick="event.stopPropagation(); prevSlide('bridal');" aria-label="Previous bridal design">‹</button>
+          <button type="button" class="slider-btn next" onclick="event.stopPropagation(); nextSlide('bridal');" aria-label="Next bridal design">›</button>
+          <span id="bridalCounter" class="slider-counter">1 / 25</span>
         </div>
-        
         <div class="card-body">
           <div class="card-tag">Bridal Jewellery</div>
           <h3>Kasu Mala, Haram &amp; Necklace</h3>
@@ -529,7 +527,7 @@
         <div class="card-body">
           <div class="card-tag">Bangles &amp; Kadas</div>
           <h3>Nakshi Bangles &amp; Daily Kadas</h3>
-          <p>Tap photo for full screen view. Use arrows to browse 30 bangle designs.</p>
+          <p>Tap photo for full screen view. Use arrows to browse bangle designs.</p>
           <a class="card-link" href="https://wa.me/919949323323?text=Hi%20Raghu%2C%20please%20share%20Bangles%20designs." target="_blank" rel="noopener">Request Design →</a>
         </div>
       </article>
@@ -615,6 +613,7 @@
   </footer>
 
   <script>
+    // Category Filter Buttons
     const buttons = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll("#catalogGrid .card");
     buttons.forEach((btn) => {
@@ -623,54 +622,4 @@
         btn.classList.add("active");
         const filter = btn.dataset.filter;
         cards.forEach((card) => {
-          card.style.display = (filter === "all" || card.dataset.cat === filter) ? "flex" : "none";
-        });
-      });
-    });
-
-        const galleries = {
-      chains: { label: "Chain/Thaali", imgId: "chainsSliderImg", counterId: "chainsCounter", index: 0, files: [] },
-      bangles: { label: "Bangles", imgId: "banglesSliderImg", counterId: "banglesCounter", index: 0, files: [] },
-    }; bridal: { label: "Kasu Haram", imgId: "bridalSliderImg", counterId: "bridalCounter", index: 0, files: [] }
-    
-    let activeGallery = "chains";
-
-    function renderGallery(key) {
-      const g = galleries[key];
-      if (!g || !g.files.length) return;
-      const file = g.files[g.index];
-      const img = document.getElementById(g.imgId);
-      const counter = document.getElementById(g.counterId);
-      if (img) img.src = file;
-      if (counter) counter.textContent = `${g.index + 1} / ${g.files.length}`;
-      if (key === activeGallery) {
-        const lbImg = document.getElementById("lightboxImg");
-        const lbCounter = document.getElementById("lightboxCounter");
-        const lbWa = document.getElementById("lightboxWa");
-        if (lbImg) lbImg.src = file;
-        if (lbCounter) lbCounter.textContent = `${g.index + 1} / ${g.files.length}`;
-        if (lbWa) {
-          const msg = encodeURIComponent(`Hi Raghu, I liked this ${g.label} design (${file}, #${g.index + 1}). Please share details.`);
-          lbWa.href = `https://wa.me/919949323323?text=${msg}`;
-        }
-      }
-    }
-    function nextSlide(key) { const g = galleries[key]; if (!g || !g.files.length) return; g.index = (g.index + 1) % g.files.length; renderGallery(key); }
-    function prevSlide(key) { const g = galleries[key]; if (!g || !g.files.length) return; g.index = (g.index - 1 + g.files.length) % g.files.length; renderGallery(key); }
-    function openLightbox(key) { activeGallery = key; renderGallery(key); document.getElementById("lightbox").classList.add("open"); }
-    function closeLightbox(event) { if (!event || event.target.id === "lightbox" || event.target.classList.contains("lb-close")) document.getElementById("lightbox").classList.remove("open"); }
-
-        fetch("gallery-data.json")
-      .then((r) => r.json())
-      .then((data) => {
-        galleries.chains.files = data.chains || [];
-        galleries.bangles.files = data.bangles || [];
-        galleries.bridal.files = data.bridal || [];
-        renderGallery("chains");
-        renderGallery("bangles");
-        renderGallery("bridal");
-      });
-    
-  </script>
-</body>
-</html>
+          card.style.display = (filter === "all
