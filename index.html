@@ -659,14 +659,17 @@
     function openLightbox(key) { activeGallery = key; renderGallery(key); document.getElementById("lightbox").classList.add("open"); }
     function closeLightbox(event) { if (!event || event.target.id === "lightbox" || event.target.classList.contains("lb-close")) document.getElementById("lightbox").classList.remove("open"); }
 
-    fetch("gallery-data.json")
+        fetch("gallery-data.json")
       .then((r) => r.json())
       .then((data) => {
         galleries.chains.files = data.chains || [];
         galleries.bangles.files = data.bangles || [];
+        galleries.bridal.files = data.bridal || [];
         renderGallery("chains");
         renderGallery("bangles");
+        renderGallery("bridal");
       });
+    
   </script>
 </body>
 </html>
