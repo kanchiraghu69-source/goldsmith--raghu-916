@@ -611,15 +611,16 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    // Category Filter Buttons
-    const buttons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll("#catalogGrid .card");
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-        cards.forEach((card) => {
-          card.style.display = (filter === "all
+<script>
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  const filter = btn.dataset.filter;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll("#catalogGrid .card").forEach(card => {
+    card.style.display = (filter === "all" || card.dataset.cat === filter) ? "flex" : "none";
+  });
+});
+</script>
+  
+  
