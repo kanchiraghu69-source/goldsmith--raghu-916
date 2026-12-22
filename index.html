@@ -499,9 +499,9 @@
 
       <article class="card" data-cat="chains">
         <div class="card-visual">
-          <img id="chainsSliderImg" src="IMG-20250227-WA0006.jpg" alt="Chains and Thaali Designs" onclick="openLightbox()">
-          <button type="button" class="slider-btn prev" onclick="event.stopPropagation(); prevChain();" aria-label="Previous design">‹</button>
-          <button type="button" class="slider-btn next" onclick="event.stopPropagation(); nextChain();" aria-label="Next design">›</button>
+          <img id="chainsSliderImg" src="IMG-20250227-WA0006.jpg" alt="Chains and Thaali Designs" onclick="openLightbox('chains')">
+          <button type="button" class="slider-btn prev" onclick="event.stopPropagation(); prevSlide('chains');" aria-label="Previous design">‹</button>
+          <button type="button" class="slider-btn next" onclick="event.stopPropagation(); nextSlide('chains');" aria-label="Next design">›</button>
           <span id="chainsCounter" class="slider-counter">1 / 17</span>
         </div>
         <div class="card-body">
@@ -513,11 +513,16 @@
       </article>
 
       <article class="card" data-cat="bangles">
-        <div class="card-visual">Nakshi Bangles</div>
+        <div class="card-visual">
+          <img id="banglesSliderImg" src="IMG-20261222-WA0020.jpg" alt="Bangles Designs" onclick="openLightbox('bangles')">
+          <button type="button" class="slider-btn prev" onclick="event.stopPropagation(); prevSlide('bangles');" aria-label="Previous bangle">‹</button>
+          <button type="button" class="slider-btn next" onclick="event.stopPropagation(); nextSlide('bangles');" aria-label="Next bangle">›</button>
+          <span id="banglesCounter" class="slider-counter">1 / 30</span>
+        </div>
         <div class="card-body">
           <div class="card-tag">Bangles &amp; Kadas</div>
           <h3>Nakshi Bangles &amp; Daily Kadas</h3>
-          <p>Intricate carved bangles and sturdy kadas balanced for everyday comfort.</p>
+          <p>Tap photo for full screen view. Use arrows to browse 30 bangle designs.</p>
           <a class="card-link" href="https://wa.me/919949323323?text=Hi%20Raghu%2C%20please%20share%20Bangles%20designs." target="_blank" rel="noopener">Request Design →</a>
         </div>
       </article>
@@ -542,11 +547,11 @@
   <!-- Fullscreen Lightbox -->
   <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
     <button type="button" class="lb-close" onclick="closeLightbox(event)" aria-label="Close">×</button>
-    <button type="button" class="lb-nav lb-prev" onclick="event.stopPropagation(); prevChain();" aria-label="Previous">‹</button>
+    <button type="button" class="lb-nav lb-prev" onclick="event.stopPropagation(); prevSlide(activeGallery);" aria-label="Previous">‹</button>
     <div class="lightbox-stage" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="IMG-20250227-WA0006.jpg" alt="Full Chain Design">
+      <img id="lightboxImg" src="IMG-20250227-WA0006.jpg" alt="Full Jewellery Design">
     </div>
-    <button type="button" class="lb-nav lb-next" onclick="event.stopPropagation(); nextChain();" aria-label="Next">›</button>
+    <button type="button" class="lb-nav lb-next" onclick="event.stopPropagation(); nextSlide(activeGallery);" aria-label="Next">›</button>
     <div class="lb-bar" onclick="event.stopPropagation()">
       <span id="lightboxCounter" class="lb-counter">1 / 17</span>
       <a id="lightboxWa" class="lb-wa" href="https://wa.me/919949323323" target="_blank" rel="noopener">Inquire This Design on WhatsApp</a>
@@ -616,31 +621,17 @@
       });
     });
 
-    const chainImages = [
-      "IMG-20250227-WA0006.jpg",
-      "IMG-20250622-WA0009.jpg",
-      "IMG-20250622-WA0010.jpg",
-      "IMG-20250622-WA0011.jpg",
-      "IMG-20250622-WA0012.jpg",
-      "IMG-20250622-WA0013.jpg",
-      "IMG-20260319-WA0059.jpg",
-      "IMG-20260408-WA0014.jpg",
-      "IMG-20260408-WA0015.jpg",
-      "IMG-20260408-WA0016.jpg",
-      "IMG-20260513-WA0005.jpg",
-      "IMG-20260731-WA0010.jpg",
-      "IMG-20260731-WA0011.jpg",
-      "IMG-20260731-WA0012.jpg",
-      "IMG-20260731-WA0014.jpg",
-      "IMG-20260922-WA0019.jpg",
-      "IMG-20261222-WA0019.jpg"
-    ];
-    let chainIndex = 0;
-
-    function renderChain() {
-      const file = chainImages[chainIndex];
-      const img = document.getElementById("chainsSliderImg");
-      const counter = document.getElementById("chainsCounter");
-      const lbImg = document.getElementById("lightboxImg");
-      const lbCounter = document.getElementById("lightboxCounter");
-      const lbWa = document.getElemen
+    const galleries = {
+      chains: {
+        label: "Chain/Thaali",
+        imgId: "chainsSliderImg",
+        counterId: "chainsCounter",
+        index: 0,
+        files: [
+          "IMG-20250227-WA0006.jpg",
+          "IMG-20250622-WA0009.jpg",
+          "IMG-20250622-WA0010.jpg",
+          "IMG-20250622-WA0011.jpg",
+          "IMG-20250622-WA0012.jpg",
+          "IMG-20250622-WA0013.jpg",
+          "IMG-20260319-WA0059.jpg",
