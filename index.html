@@ -629,3 +629,144 @@
       <div>
         <h4>Visit &amp; Directions</h4>
         <p>Thazhambur, Chennai, Tamil 
+              </div>
+  </footer>
+
+  <script>
+    (function () {
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const catalogCards = Array.from(document.querySelectorAll("#catalogGrid .card"));
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        const filter = btn.dataset.filter || "all";
+        filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        catalogCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.cat === filter;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+
+      const galleries = {
+        bridal: {
+          label: "Bridal Jewellery",
+          imgEl: document.getElementById("bridalSliderImg"),
+          counterEl: document.getElementById("bridalCounter"),
+          images: [
+            "IMG-20250622-WA0013.jpg",
+            "IMG-20250630-WA0011.jpg",
+            "IMG-20250630-WA0014.jpg"
+          ],
+          index: 0
+        },
+        chains: {
+          label: "Chains & Thaali",
+          imgEl: document.getElementById("chainsSliderImg"),
+          counterEl: document.getElementById("chainsCounter"),
+          images: [
+            "IMG-20250823-WA0011.jpg",
+            "IMG-20250823-WA0013.jpg",
+            "IMG-20260120-WA0011.jpg"
+          ],
+          index: 0
+        },
+        bangles: {
+          label: "Bangles & Kadas",
+          imgEl: document.getElementById("banglesSliderImg"),
+          counterEl: document.getElementById("banglesCounter"),
+          images: [
+            "IMG-20260319-WA0059.jpg",
+            "IMG-20260408-WA0014.jpg",
+            "IMG-20260408-WA0015.jpg"
+          ],
+          index: 0
+        }
+      };
+
+      let activeGallery = "bridal";
+
+      function setSafeImage(imgEl, src, fallbackSrc) {
+        if (!imgEl) return;
+        imgEl.onerror = function () {
+          if (fallbackSrc && imgEl.dataset.fallbackApplied !== "1") {
+            imgEl.dataset.fallbackApplied = "1";
+            imgEl.src = fallbackSrc;
+          }
+        };
+        imgEl.dataset.fallbackApplied = "0";
+        imgEl.src = src;
+      }
+
+      function renderGallery(key) {
+        const g = galleries[key];
+        if (!g || !g.images.length) return;
+        const total = g.images.length;
+        const src = g.images[g.index];
+        const fallback = g.images[0];
+
+        setSafeImage(g.imgEl, src, fallback);
+        if (g.counterEl) g.counterEl.textContent = `${g.index + 1} / ${total}`;
+
+        const lb = document.getElementById("lightbox");
+        if (lb && lb.classList.contains("open") && activeGallery === key) {
+          const lbImg = document.getElementById("lightboxImg");
+          const lbCounter = document.getElementById("lightboxCounter");
+          const lbWa = document.getElementById("lightboxWa");
+          setSafeImage(lbImg, src, fallback);
+          if (lbCounter) lbCounter.textContent = `${g.label} — ${g.index + 1} / ${total}`;
+          if (lbWa) {
+            const msg = encodeURIComponent(
+              `Hi Raghu, I am interested in ${g.label} Design #${g.index + 1} (${src}). Please share details.`
+            );
+            lbWa.href = `https://wa.me/919949323323?text=${msg}`;
+          }
+        }
+      }
+
+      window.nextSlide = (key) => {
+        const g = galleries[key];
+        if (!g) return;
+        g.index = (g.index + 1) % g.images.length;
+        renderGallery(key);
+      };
+
+      window.prevSlide = (key) => {
+        const g = galleries[key];
+        if (!g) return;
+        g.index = (g.index - 1 + g.images.length) % g.images.length;
+        renderGallery(key);
+      };
+
+      window.openLightbox = (key) => {
+        if (!galleries[key]) return;
+        activeGallery = key;
+        const lb = document.getElementById("lightbox");
+        if (!lb) return;
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderGallery(key);
+      };
+
+      window.closeLightbox = (event) => {
+        if (event) event.stopPropagation();
+        const lb = document.getElementById("lightbox");
+        if (!lb) return;
+        lb.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      document.addEventListener("keydown", (e) => {
+        const lb = document.getElementById("lightbox");
+        if (!lb || !lb.classList.contains("open")) return;
+        if (e.key === "ArrowRight") window.nextSlide(activeGallery);
+        if (e.key === "ArrowLeft") window.prevSlide(activeGallery);
+        if (e.key === "Escape") window.closeLightbox();
+      });
+
+      Object.keys(galleries).forEach((k) => renderGallery(k));
+    })();
+  </script>
+</body>
+</html>
+
