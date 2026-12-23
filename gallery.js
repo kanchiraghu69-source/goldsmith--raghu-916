@@ -1,33 +1,150 @@
 (() => {
-  const data = {
-    bridal: { img: "bridalSliderImg", cnt: "bridalCounter", label: "Bridal Jewellery", list: ["IMG-20250622-WA0013.jpg","IMG-20250622-WA0009.jpg","IMG-20250622-WA0010.jpg","IMG-20250622-WA0011.jpg","IMG-20250622-WA0012.jpg","IMG-20250630-WA0011.jpg","IMG-20250630-WA0014.jpg","IMG-20250630-WA0015.jpg","IMG-20250630-WA0023.jpg","IMG-20250630-WA0029.jpg","IMG-20250630-WA0030.jpg","IMG-20261222-WA0044.jpg","IMG-20261222-WA0045.jpg","IMG-20261222-WA0046.jpg","IMG-20261222-WA0047.jpg"], i: 0 },
-    chains: { img: "chainsSliderImg", cnt: "chainsCounter", label: "Chains & Thaali", list: ["IMG-20250227-WA0006.jpg","IMG-20250128-WA0080.jpg","IMG-20250128-WA0090.jpg","IMG-20250823-WA0011.jpg","IMG-20250823-WA0013.jpg","IMG-20250823-WA0017.jpg","IMG-20250823-WA0019.jpg","IMG-20260120-WA0011.jpg","IMG-20260120-WA0012.jpg","IMG-20260120-WA0015.jpg","IMG-20260120-WA0017.jpg","IMG-20261222-WA0049.jpg","IMG-20261222-WA0050.jpg","IMG-20261222-WA0051.jpg","IMG-20261222-WA0052.jpg","IMG-20261222-WA0053.jpg"], i: 0 },
-    bangles: { img: "banglesSliderImg", cnt: "banglesCounter", label: "Bangles & Kadas", list: ["IMG-20261222-WA0034.jpg","IMG-20260120-WA0019.jpg","IMG-20260120-WA0020.jpg","IMG-20260120-WA0022.jpg","IMG-20260319-WA0059.jpg","IMG-20260408-WA0014.jpg","IMG-20261222-WA0033.jpg","IMG-20261222-WA0035.jpg","IMG-20261222-WA0036.jpg","IMG-20261222-WA0037.jpg","IMG-20261222-WA0038.jpg","IMG-20261222-WA0040.jpg","IMG-20261222-WA0041.jpg","IMG-20261222-WA0042.jpg","IMG-20261222-WA0043.jpg","IMG-20261222-WA0054.jpg","IMG-20261222-WA0055.jpg","IMG-20261222-WA0056.jpg","IMG-20261222-WA0057.jpg","IMG-20261222-WA0058.jpg","IMG-20261222-WA0059.jpg"], i: 0 }
-  };
-  let cur = "bridal";
-  const render = (k) => {
-    const g = data[k]; if (!g) return;
-    const src = g.list[g.i], img = document.getElementById(g.img), cnt = document.getElementById(g.cnt);
-    if (img) { img.onerror = () => { img.onerror = null; img.src = g.list[0]; }; img.src = src; }
-    if (cnt) cnt.textContent = `${g.i + 1} / ${g.list.length}`;
-    const lb = document.getElementById("lightbox");
-    if (lb && lb.classList.contains("open") && cur === k) {
-      const li = document.getElementById("lightboxImg"), lc = document.getElementById("lightboxCounter"), lw = document.getElementById("lightboxWa");
-      if (li) li.src = src;
-      if (lc) lc.textContent = `${g.label} — ${g.i + 1} / ${g.list.length}`;
-      if (lw) lw.href = `https://wa.me/919949323323?text=${encodeURIComponent(`Hi Raghu, I am interested in ${g.label} Design #${g.i + 1} (${src}).`)}`;
+  const DATA_URL = "./gallery-data.json";
+  const BLOCKED_CONTAINERS = "header, nav, .hero, [data-no-slider], .trust-badge, .trust-card, .hallmark-card";
+
+  function hideControls(container) {
+    if (!container) return;
+    container
+      .querySelectorAll(".prev, .next, .arrow, .slider-arrow, [data-prev], [data-next], .counter, .slide-counter, .count-badge")
+      .forEach((el) => {
+        el.style.display = "none";
+      });
+  }
+
+  function cleanNonGallerySliders() {
+    document.querySelectorAll(BLOCKED_CONTAINERS).forEach((box) => {
+      hideControls(box);
+    });
+
+    document.querySelectorAll("[data-slider], .slider, .carousel, .gallery-slider").forEach((box) => {
+      if (box.closest(BLOCKED_CONTAINERS)) {
+        hideControls(box);
+        return;
+      }
+      const slides = box.querySelectorAll("[data-slide], .slide, .carousel-item, img");
+      if (slides.length <= 1) {
+        hideControls(box);
+      }
+    });
+  }
+
+  function normalizeCategoryKey(rawKey = "") {
+    const key = rawKey.toLowerCase().trim();
+    if (key.includes("ring") || key.includes("earring") || key.includes("jhumka")) return "rings";
+    if (key.includes("bangle") || key.includes("kada")) return "bangles";
+    if (key.includes("bridal") || key.includes("haram") || key.includes("necklace")) return "bridal";
+    if (key.includes("chain")) return "chains";
+    return key;
+  }
+
+  function renderCategoryCard(card, images) {
+    const validImages = Array.isArray(images) ? images.filter((name) => typeof name === "string" && name.trim()) : [];
+    const target =
+      card.querySelector("[data-gallery-track], .gallery-track, .slider-track, .card-media, .gallery-images") || card;
+
+    if (!validImages.length) {
+      hideControls(card);
+      return;
     }
-  };
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-btn");
-    if (!btn) return;
-    const f = btn.dataset.filter || "all";
-    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
-    document.querySelectorAll("#catalogGrid .card").forEach((c) => { c.style.display = (f === "all" || c.dataset.cat === f) ? "flex" : "none"; });
-  });
-  window.nextSlide = (k) => { if (data[k]) { data[k].i = (data[k].i + 1) % data[k].list.length; render(k); } };
-  window.prevSlide = (k) => { if (data[k]) { data[k].i = (data[k].i - 1 + data[k].list.length) % data[k].list.length; render(k); } };
-  window.openLightbox = (k) => { if (!data[k]) return; cur = k; const lb = document.getElementById("lightbox"); if (lb) { lb.classList.add("open"); document.body.style.overflow = "hidden"; render(k); } };
-  window.closeLightbox = (e) => { if (e) e.stopPropagation(); const lb = document.getElementById("lightbox"); if (lb) { lb.classList.remove("open"); document.body.style.overflow = ""; } };
-  Object.keys(data).forEach(render);
+
+    let index = 0;
+    const counterEl = card.querySelector("[data-counter], .counter, .slide-counter");
+    const prevBtn = card.querySelector("[data-prev], .prev, .arrow-left");
+    const nextBtn = card.querySelector("[data-next], .next, .arrow-right");
+
+    const imgEl = target.tagName === "IMG" ? target : target.querySelector("img") || document.createElement("img");
+    imgEl.loading = "lazy";
+    imgEl.decoding = "async";
+    imgEl.style.width = "100%";
+    imgEl.style.display = "block";
+
+    if (!imgEl.parentElement && target !== card) {
+      target.appendChild(imgEl);
+    }
+
+    function updateView() {
+      const fileName = validImages[index];
+      imgEl.alt = fileName;
+      imgEl.src = `./${encodeURIComponent(fileName).replace(/%2F/g, "/")}`;
+
+      if (counterEl) {
+        if (validImages.length <= 1) {
+          counterEl.style.display = "none";
+        } else {
+          counterEl.style.display = "";
+          counterEl.textContent = `${index + 1}/${validImages.length}`;
+        }
+      }
+    }
+
+    imgEl.onerror = () => {
+      const nextValid = validImages.findIndex((_, i) => i !== index);
+      if (nextValid !== -1) {
+        validImages.splice(index, 1);
+        index = index % validImages.length;
+        updateView();
+      } else {
+        imgEl.removeAttribute("src");
+        hideControls(card);
+      }
+    };
+
+    if (validImages.length <= 1) {
+      hideControls(card);
+    } else {
+      if (prevBtn) {
+        prevBtn.style.display = "";
+        prevBtn.onclick = (e) => {
+          e.preventDefault();
+          index = (index - 1 + validImages.length) % validImages.length;
+          updateView();
+        };
+      }
+      if (nextBtn) {
+        nextBtn.style.display = "";
+        nextBtn.onclick = (e) => {
+          e.preventDefault();
+          index = (index + 1) % validImages.length;
+          updateView();
+        };
+      }
+    }
+
+    updateView();
+  }
+
+  async function initGallery() {
+    cleanNonGallerySliders();
+
+    try {
+      const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      const cards = document.querySelectorAll("[data-category], [data-gallery], .collection-card, .category-card");
+      cards.forEach((card) => {
+        if (card.closest(BLOCKED_CONTAINERS)) {
+          hideControls(card);
+          return;
+        }
+        const rawCat =
+          card.getAttribute("data-category") ||
+          card.getAttribute("data-gallery") ||
+          card.textContent ||
+          "";
+        const key = normalizeCategoryKey(rawCat);
+        const list = data[key] || (key === "rings" ? data.rings || data.earrings : null);
+        renderCategoryCard(card, list);
+      });
+    } catch (err) {
+      console.warn("Gallery data load skipped:", err);
+      cleanNonGallerySliders();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGallery);
+  } else {
+    initGallery();
+  }
 })();
