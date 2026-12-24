@@ -1,14 +1,13 @@
 (() => {
   const DATA_URL = "./gallery-data.json";
   const BLOCKED_CONTAINERS = "header, nav, .hero, [data-no-slider], .trust, .trust-card, .hallmark-card";
-
   const KEYS = ["bridal", "chains", "bangles", "rings"];
 
   const state = {
     data: { bridal: [], chains: [], bangles: [], rings: [] },
     activeKey: "bridal",
     filterKey: "all",
-    indices: { bridal: 0, chains: 0, bangles: 0, rings: 0 },
+    indices: { bridal: 0, chains: 0, bangles: 0, rings: 0 }
   };
 
   function normalizeKey(raw = "") {
@@ -22,7 +21,9 @@
 
   function buildSrc(fileName) {
     if (!fileName) return "";
-    if (/^https?:\/\//i.test(fileName) || fileName.startsWith("./")) return fileName;
+    if (/^https?:\/\//i.test(fileName) || fileName.startsWith("./") || fileName.startsWith("/")) {
+      return fileName;
+    }
     return `./${encodeURIComponent(fileName).replace(/%2F/g, "/")}`;
   }
 
@@ -52,6 +53,13 @@
     const cnt = document.getElementById(`${k}Counter`);
     const card = document.querySelector(`#catalogGrid .card[data-cat="${k}"]`);
 
+    if (!list.length) return;
+
+    const idx = ((state.indices[k] || 0) % list.length + list.length) % list.length;
+    state.indices[k] = idx;
+    const fileName = list[idx];
+    const src = buildSrc(fileName);
+
     if (card) {
       const prevBtn = card.querySelector(".slider-btn.prev");
       const nextBtn = card.querySelector(".slider-btn.next");
@@ -65,34 +73,26 @@
         cnt.style.display = "none";
       } else {
         cnt.style.display = "";
-        const idx = ((state.indices[k] || 0) % list.length + list.length) % list.length;
         cnt.textContent = `${idx + 1} / ${list.length}`;
       }
     }
 
-    if (!img || !list.length) return;
-
-    const idx = ((state.indices[k] || 0) % list.length + list.length) % list.length;
-    state.indices[k] = idx;
-    const fileName = list[idx];
-    const src = buildSrc(fileName);
-
-    img.style.touchAction = "pan-y pinch-zoom";
-    img.onerror = () => {
-      img.onerror = null;
-      const fallback = list.find((_, i) => i !== idx);
-      if (fallback) img.src = buildSrc(fallback);
-    };
-
-    if (img.getAttribute("src") !== src) {
-      img.src = src;
+    if (img) {
+      img.onerror = () => {
+        img.onerror = null;
+        const fallback = list.find((_, i) => i !== idx);
+        if (fallback) img.src = buildSrc(fallback);
+      };
+      if (img.getAttribute("src") !== src) {
+        img.src = src;
+      }
+      img.alt = fileName;
     }
-    img.alt = fileName;
   }
 
   function syncLightbox() {
     const lb = document.getElementById("lightbox");
-    if (!lb || !lb.classList.contains("open")) return;
+    if (!lb) return;
 
     const k = normalizeKey(state.activeKey);
     const list = getList(k);
@@ -101,8 +101,10 @@
     const lw = document.getElementById("lightboxWa");
 
     if (!list.length) return;
+
     const idx = ((state.indices[k] || 0) % list.length + list.length) % list.length;
     state.indices[k] = idx;
+
     const fileName = list[idx];
     const src = buildSrc(fileName);
 
@@ -115,10 +117,12 @@
       li.src = src;
       li.alt = fileName;
     }
+
     if (lc) {
       lc.style.display = list.length > 1 ? "" : "none";
       lc.textContent = `${idx + 1} / ${list.length}`;
     }
+
     if (lw) {
       const msg = `Hi Raghu, I am interested in ${k} design #${idx + 1} (${fileName})`;
       lw.href = `https://wa.me/919949323323?text=${encodeURIComponent(msg)}`;
@@ -160,13 +164,13 @@
     if (f !== "all") {
       const norm = normalizeKey(f);
       state.activeKey = norm;
+      window.activeGallery = norm;
       if (getList(norm).length) {
         syncCard(norm);
       }
     }
   }
 
-  // Inline onclick handlers in index.html కోసం గ్లోబల్ ఫంక్షన్లు
   window.activeGallery = state.activeKey;
 
   window.prevSlide = (key) => {
@@ -192,7 +196,7 @@
   window.closeLightbox = (event) => {
     const lb = document.getElementById("lightbox");
     if (!lb) return;
-    if (!event || event.target === lb || event.target.closest(".lb-close")) {
+    if (!event || event.target === lb || (event.target && event.target.closest(".lb-close"))) {
       lb.classList.remove("open");
     }
   };
@@ -251,7 +255,6 @@
     bindEvents();
     cleanBlockedAreas();
 
-    // HTML లో ఉన్న ప్రారంభ src లను fallback గా తీసుకోవడం
     KEYS.forEach((k) => {
       const img = document.getElementById(`${k}SliderImg`);
       if (img && img.getAttribute("src")) {
@@ -270,7 +273,7 @@
         });
       }
     } catch (_) {
-      // నెట్‌వర్క్ లోపం వచ్చినా fallback ఫోటోలతో పనిచేస్తుంది
+    
     }
 
     renderAll();
